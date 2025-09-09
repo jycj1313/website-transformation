@@ -1,79 +1,69 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <title>희박한 웹사이트 랜덤 이동기</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background: #f4f6fa;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      margin: 0;
-    }
-    h1 {
-      color: #3650a7;
-      margin-bottom: 24px;
-    }
-    button {
-      padding: 16px 32px;
-      background: #3650a7;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1.2em;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    button:hover {
-      background: #20367b;
-    }
-    #result {
-      margin-top: 32px;
-      font-size: 1.1em;
-      color: #333;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>랜덤 구글 지도 사진</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 40px;
+            background: #f5f5f5;
+        }
+        #photo {
+            margin-top: 20px;
+            max-width: 90vw;
+            max-height: 60vh;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        button {
+            padding: 14px 32px;
+            font-size: 1.2em;
+            background: #4285f4;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #357ae8;
+        }
+    </style>
 </head>
 <body>
-  <h1>랜덤 희박 웹사이트 이동기</h1>
-  <button onclick="goRandomSite()">랜덤으로 이동!</button>
-  <div id="result"></div>
-  <script>
-    // 희박/신기한 웹사이트 리스트
-    const rareSites = [
-      "https://pointerpointer.com/",
-      "https://theuselessweb.com/",
-      "https://www.zoomquilt.org/",
-      "https://www.staggeringbeauty.com/",
-      "https://www.paperplanes.world/",
-      "https://longdogechallenge.com/",
-      "https://www.radiooooo.com/",
-      "https://www.fallingfalling.com/",
-      "https://www.yesnoif.com/",
-      "https://www.koalastothemax.com/",
-      "https://www.smashthewalls.com/",
-      "https://www.donothingfor2minutes.com/",
-      "https://www.trypap.com/",
-      "https://www.omfgdogs.com/",
-      "https://www.haneke.net/",
-      "https://www.bouncingdvdlogo.com/",
-      "https://www.rainymood.com/",
-      "https://www.thisissand.com/",
-      "https://www.camerasim.com/apps/original-camerasim/web/",
-      "https://www.republiquedesmangues.fr/"
-    ];
+    <h1>랜덤 구글 지도 장소 사진</h1>
+    <p>아래 버튼을 누르면 랜덤 장소의 스트리트뷰 이미지를 볼 수 있어요!</p>
+    <button onclick="getRandomPhoto()">랜덤 장소 보기</button>
+    <div>
+        <img id="photo" src="" alt="구글 지도 랜덤 사진" style="display:none;">
+    </div>
 
-    function goRandomSite() {
-      const idx = Math.floor(Math.random() * rareSites.length);
-      const url = rareSites[idx];
-      document.getElementById('result').innerHTML =
-        `이동 중: <a href="${url}" target="_blank">${url}</a>`;
-      window.open(url, "_blank");
-    }
-  </script>
+    <script>
+        // 구글 스트리트뷰 API 키를 입력하세요
+        const API_KEY = 'YOUR_GOOGLE_STREETVIEW_API_KEY';
+
+        function getRandomLatLng() {
+            // 대략적으로 육지 위에서 랜덤 좌표 생성 (위도: -85~85, 경도: -180~180)
+            const lat = (Math.random() * 170) - 85;
+            const lng = (Math.random() * 360) - 180;
+            return { lat, lng };
+        }
+
+        function getStreetViewUrl(lat, lng) {
+            // 이미지 크기, FOV 등은 조정 가능
+            return `https://maps.googleapis.com/maps/api/streetview?size=800x500&location=${lat},${lng}&fov=90&key=${API_KEY}`;
+        }
+
+        function getRandomPhoto() {
+            const img = document.getElementById('photo');
+            const { lat, lng } = getRandomLatLng();
+            const url = getStreetViewUrl(lat, lng);
+
+            img.src = url;
+            img.style.display = 'block';
+        }
+    </script>
 </body>
 </html>
