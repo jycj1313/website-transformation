@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>희박한 웹사이트 랜덤 이동기</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #3650a7;
+      margin-bottom: 24px;
+    }
+    button {
+      padding: 16px 32px;
+      background: #3650a7;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #20367b;
+    }
+    #result {
+      margin-top: 32px;
+      font-size: 1.1em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>랜덤 희박 웹사이트 이동기</h1>
+  <button onclick="goRandomSite()">랜덤으로 이동!</button>
+  <div id="result"></div>
+  <script>
+    // 희박/신기한 웹사이트 리스트
+    const rareSites = [
+      "https://pointerpointer.com/",
+      "https://theuselessweb.com/",
+      "https://www.zoomquilt.org/",
+      "https://www.staggeringbeauty.com/",
+      "https://www.paperplanes.world/",
+      "https://longdogechallenge.com/",
+      "https://www.radiooooo.com/",
+      "https://www.fallingfalling.com/",
+      "https://www.yesnoif.com/",
+      "https://www.koalastothemax.com/",
+      "https://www.smashthewalls.com/",
+      "https://www.donothingfor2minutes.com/",
+      "https://www.trypap.com/",
+      "https://www.omfgdogs.com/",
+      "https://www.haneke.net/",
+      "https://www.bouncingdvdlogo.com/",
+      "https://www.rainymood.com/",
+      "https://www.thisissand.com/",
+      "https://www.camerasim.com/apps/original-camerasim/web/",
+      "https://www.republiquedesmangues.fr/"
+    ];
+
+    function goRandomSite() {
+      const idx = Math.floor(Math.random() * rareSites.length);
+      const url = rareSites[idx];
+      document.getElementById('result').innerHTML =
+        `이동 중: <a href="${url}" target="_blank">${url}</a>`;
+      window.open(url, "_blank");
+    }
+  </script>
+</body>
+</html>
